@@ -6,6 +6,15 @@
   },
   "homework": [
     {
+      "id": 1796921119170,
+      "date": "10 декабря, четверг",
+      "due": "к понедельнику",
+      "tasks": [
+        "Do the U3 test trainer - revision + screenshots"
+      ],
+      "note": "Unit 3 test on Mon"
+    },
+    {
       "id": 1796660232699,
       "date": "7 декабря, понедельник",
       "due": "к четвергу",
