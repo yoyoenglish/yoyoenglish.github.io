@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Minds 4, Unit 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --text:#1d2330; --muted:#6b7385; --line:#e3e6ec;
+    --lamp-off:#dfe2e8; --housing:#2b303b; --neutral:#5b6577; --neutral-bg:#eef0f4;
+    --sel:#1d2330; --sel-text:#ffffff;
+    --c-dg:#1e8e3e; --c-g:#43b05c; --c-lg:#9fd88a; --c-y:#f2c230; --c-r:#e2574c;
+  }
+  [data-theme="dark"]{
+    --bg:#14171d; --card:#1e222b; --text:#eef1f6; --muted:#9aa3b5; --line:#2e3440;
+    --lamp-off:#353b47; --housing:#0d0f13; --neutral:#aab3c4; --neutral-bg:#272c36;
+    --sel:#eef1f6; --sel-text:#14171d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Golos Text",system-ui,sans-serif;transition:background .2s,color .2s}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:28px;margin:0}
+  .theme-btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:500 14px "Golos Text",sans-serif;cursor:pointer}
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+  .students{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:16px}
+  .students button{all:unset;cursor:pointer;padding:11px 14px;border-radius:12px;font-weight:500;font-size:16px;display:flex;align-items:center;gap:10px}
+  .students button:hover{background:var(--neutral-bg)}
+  .students button.active{background:var(--sel);color:var(--sel-text)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+  .legend span{display:flex;align-items:center;gap:8px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:32px}
+  .left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .name{font-family:"Unbounded",sans-serif;font-weight:700;font-size:26px}
+  .book{color:var(--muted);font-size:15px;margin-top:-6px}
+  .ring{position:relative;width:200px;height:200px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .pct{font-family:"Unbounded",sans-serif;font-weight:700;font-size:44px;line-height:1}
+  .ring .pts{color:var(--muted);font-size:14px;margin-top:6px}
+  .bigtl{display:flex;gap:12px;background:var(--housing);padding:12px 16px;border-radius:40px}
+  .bigtl .l{width:34px;height:34px;border-radius:50%;background:var(--lamp-off)}
+  .verdict{font-weight:600;font-size:17px;max-width:290px;line-height:1.35}
+  .right{display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px}
+  .row .title{font-weight:600;font-size:17px}
+  .row .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .row .rhs{display:flex;align-items:center;gap:14px}
+  .row .p{font-family:"Unbounded",sans-serif;font-weight:600;font-size:22px;min-width:64px;text-align:right}
+  .smtl{display:flex;gap:6px;background:var(--housing);padding:6px 8px;border-radius:20px}
+  .smtl .l{width:16px;height:16px;border-radius:50%;background:var(--lamp-off)}
+  .att{border:1.5px dashed var(--neutral);background:var(--neutral-bg)}
+  .squares{display:flex;gap:6px}
+  .squares i{width:20px;height:20px;border-radius:5px;border:2px solid var(--neutral);display:inline-block}
+  .squares i.on{background:var(--neutral)}
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr}
+    .students{position:static;flex-direction:row;overflow-x:auto;padding:8px;-webkit-overflow-scrolling:touch}
+    .students button{white-space:nowrap;flex:none}
+    .card{grid-template-columns:1fr;padding:20px;gap:22px}
+    h1{font-size:22px}
+    .row{grid-template-columns:1fr}
+    .row .rhs{justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <button class="theme-btn" id="themeBtn">🌙 Тёмная тема</button>
+  </header>
+  <div class="layout">
+    <nav class="students" id="students"></nav>
+    <main>
+      <div class="legend" id="legend"></div>
+      <section class="card" id="card"></section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ===== Данные юнита (меняются под каждый юнит) ===== */
+const UNIT = {
+  coursebook: "Super Minds 4",
+  unit: 3,
+  lessons: 6,
+  max: { lessons: 360, hw: 210, test: 350 },
+  students: [
+    { name: "Matt",   attended: 6, lessons: 240, hw: 170, test: 220 },
+    { name: "Olesya", attended: 5, lessons: 240, hw: 110, test: 0   },
+    { name: "Vicka",  attended: 5, lessons: 280, hw: 210, test: 310 },
+    { name: "Dasha",  attended: 6, lessons: 290, hw: 200, test: 110 },
+    { name: "Zlata",  attended: 6, lessons: 360, hw: 180, test: 280 },
+    { name: "Alyona", attended: 6, lessons: 300, hw: 150, test: 290 },
+    { name: "Tim",    attended: 6, lessons: 320, hw: 210, test: 300 },
+    { name: "Mike",   attended: 6, lessons: 300, hw: 210, test: 280 }
+  ]
+};
+
+/* ===== Шкала-светофор ===== */
+const SCALE = [
+  { min: 90, var: "--c-dg", lamp: 2, label: "90%+ — очень уверенно",            verdict: "Очень уверенно!" },
+  { min: 80, var: "--c-g",  lamp: 2, label: "80–90% — уверенно",                 verdict: "Уверенно" },
+  { min: 70, var: "--c-lg", lamp: 2, label: "70–80% — положительный результат",  verdict: "Положительный результат" },
+  { min: 60, var: "--c-y",  lamp: 1, label: "60–70% — двигаемся вперёд",         verdict: "Двигаемся вперёд, но есть моменты для обсуждения" },
+  { min: 0,  var: "--c-r",  lamp: 0, label: "ниже 60% — нужно срочно исправлять", verdict: "Нужно срочно исправлять" }
+];
+const level = p => SCALE.find(s => p >= s.min);
+const pct = (v, m) => Math.round(v / m * 100);
+const col = s => `var(${s.var})`;
+
+function lamps(p, cls){
+  const s = level(p);
+  const on = [ "var(--c-r)", "var(--c-y)", col(s) ];
+  return `<div class="${cls}">` + [0,1,2].map(i =>
+    `<div class="l" style="${i === s.lamp ? `background:${on[i]};box-shadow:0 0 12px ${on[i]}` : ""}"></div>`
+  ).join("") + `</div>`;
+}
+
+const totalMax = UNIT.max.lessons + UNIT.max.hw + UNIT.max.test;
+const title = `${UNIT.coursebook}, Unit ${UNIT.unit}`;
+document.getElementById("title").textContent = title;
+
+document.getElementById("legend").innerHTML = SCALE.map(s =>
+  `<span><i style="background:${col(s)}"></i>${s.label}</span>`).join("");
+
+function render(i){
+  const st = UNIT.students[i];
+  const total = st.lessons + st.hw + st.test;
+  const tp = pct(total, totalMax);
+  const lv = level(tp);
+  const R = 86, C = 2 * Math.PI * R;
+  const rows = [
+    ["Занятия", st.lessons, UNIT.max.lessons],
+    ["Домашние задания", st.hw, UNIT.max.hw],
+    ["Тест", st.test, UNIT.max.test]
+  ];
+  const sq = Array.from({length: UNIT.lessons}, (_, k) => `<i class="${k < st.attended ? "on" : ""}"></i>`).join("");
+  document.getElementById("card").innerHTML = `
+    <div class="left">
+      <div class="name">${st.name}</div>
+      <div class="book">${title}</div>
+      <div class="ring">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--lamp-off)" stroke-width="16"/>
+          <circle cx="100" cy="100" r="${R}" fill="none" stroke="${col(lv)}" stroke-width="16" stroke-linecap="round"
+            stroke-dasharray="${C * Math.min(tp,100) / 100} ${C}"/>
+        </svg>
+        <div class="center"><div class="pct">${tp}%</div><div class="pts">${total} из ${totalMax} баллов</div></div>
+      </div>
+      ${lamps(tp, "bigtl")}
+      <div class="verdict">${lv.verdict}</div>
+    </div>
+    <div class="right">
+      <div class="row att">
+        <div><div class="title">Посещено занятий ${st.attended} из ${UNIT.lessons}</div></div>
+        <div class="rhs"><div class="squares">${sq}</div></div>
+      </div>
+      ${rows.map(([t, v, m]) => { const p = pct(v, m); return `
+      <div class="row">
+        <div><div class="title">${t}</div><div class="sub">${v} из ${m} баллов</div></div>
+        <div class="rhs">${lamps(p, "smtl")}<div class="p" style="color:${col(level(p))}">${p}%</div></div>
+      </div>`; }).join("")}
+    </div>`;
+  document.querySelectorAll(".students button").forEach((b, k) => b.classList.toggle("active", k === i));
+}
+
+document.getElementById("students").innerHTML = UNIT.students.map((st, i) => {
+  const tp = pct(st.lessons + st.hw + st.test, totalMax);
+  return `<button data-i="${i}"><span class="dot" style="background:${col(level(tp))}"></span>${st.name}</button>`;
+}).join("");
+document.querySelectorAll(".students button").forEach(b => b.onclick = () => render(+b.dataset.i));
+
+/* ===== Тема ===== */
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+  try { localStorage.setItem("yoyo-theme", t); } catch(e) {}
+}
+let saved = null; try { saved = localStorage.getItem("yoyo-theme"); } catch(e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+render(0);
+</script>
+</body>
+</html>
