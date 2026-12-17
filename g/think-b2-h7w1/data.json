@@ -22,6 +22,12 @@
     }
   ],
   "grammar": [],
-  "trainers": [],
+  "trainers": [
+    {
+      "id": 1797538475474,
+      "title": "U3 test trainer",
+      "href": "https://yoyoenglish.github.io/think4/u3-test-trainer/"
+    }
+  ],
   "results": []
 }
